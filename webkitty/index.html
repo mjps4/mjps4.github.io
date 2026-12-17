@@ -51,6 +51,30 @@
             localStorage.setItem("dontHTTPS", "1");
         }
     </script>
+
+    /* MJ visual shell: keep the original WebKitty DOM and exploit runtime loaded underneath. */
+    <style id="mj-host-overlay-style">
+      html, body { margin:0; min-height:100%; }
+      #mj-host-overlay { position:fixed; inset:0; z-index:2147483000; display:grid; place-items:center; background:#050609; overflow:hidden; }
+      #mj-host-screen { position:relative; width:min(100vw,177.7778vh); height:min(100vh,56.25vw); aspect-ratio:16/9; overflow:hidden; background:#08090b; }
+      #mj-host-art { position:absolute; inset:0; width:100%; height:100%; object-fit:fill; user-select:none; -webkit-user-drag:none; }
+      .mj-host-hit { position:absolute; display:block; border:0; background:transparent; cursor:pointer; border-radius:2%; -webkit-tap-highlight-color:transparent; }
+      .mj-host-hit:focus-visible { outline:3px solid #f0d69a; outline-offset:3px; }
+      #mj-host-start { left:55.8%; top:26.5%; width:38%; height:15.3%; }
+      #mj-host-games { left:56.3%; top:46.1%; width:11.6%; height:17.1%; }
+      #mj-host-tools { left:69.3%; top:46.1%; width:11.7%; height:17.1%; }
+      #mj-host-settings { left:82.2%; top:46.1%; width:11.5%; height:17.1%; }
+      #mj-host-contact { left:66.4%; top:67.2%; width:17.4%; height:9.2%; }
+      #mj-host-lang { left:77.6%; top:3.2%; width:10.5%; height:6.8%; }
+      #mj-host-modal { position:absolute; inset:0; display:none; align-items:center; justify-content:center; background:#000c; padding:5%; color:white; font-family:Arial,Tahoma,sans-serif; }
+      #mj-host-modal.open { display:flex; }
+      #mj-host-dialog { width:min(520px,94%); background:linear-gradient(145deg,#242326,#090a0d); border:1px solid #c9a45d; border-radius:14px; padding:24px; box-shadow:0 18px 70px #000; text-align:center; }
+      #mj-host-dialog h2 { margin:0 0 14px; font-size:clamp(19px,2.4vw,29px); color:#f0d69a; }
+      #mj-host-dialog p { font-size:clamp(13px,1.5vw,17px); line-height:1.8; color:#eee; }
+      #mj-host-close { border:1px solid #777; border-radius:8px; background:#191a1e; color:#eee; padding:12px 22px; font-size:15px; cursor:pointer; }
+      @media(max-aspect-ratio:16/9) { #mj-host-screen { width:100vw; height:56.25vw; } }
+    </style>
+
 </head>
 
 <body class="bg-gray-900 text-white">
@@ -879,6 +903,53 @@
             }
         });
     </script>
+
+    <!-- MJ stays visible while the original WebKitty page, scripts and DOM remain loaded underneath. -->
+    <div id="mj-host-overlay" aria-label="MJ PS4 HOST">
+      <main id="mj-host-screen">
+        <img id="mj-host-art" src="../assets/mj-home.jpg" alt="واجهة MJ PS4 HOST">
+        <button class="mj-host-hit" id="mj-host-start" aria-label="ابدأ الآن"></button>
+        <button class="mj-host-hit" id="mj-host-games" aria-label="الألعاب"></button>
+        <button class="mj-host-hit" id="mj-host-tools" aria-label="الأدوات"></button>
+        <button class="mj-host-hit" id="mj-host-settings" aria-label="الإعدادات"></button>
+        <button class="mj-host-hit" id="mj-host-contact" aria-label="تواصل معنا"></button>
+        <button class="mj-host-hit" id="mj-host-lang" aria-label="اللغة"></button>
+        <section id="mj-host-modal" role="dialog" aria-modal="true" aria-labelledby="mj-host-title">
+          <div id="mj-host-dialog"><h2 id="mj-host-title">MJ PS4 HOST</h2><p id="mj-host-message"></p><button id="mj-host-close" type="button">إغلاق</button></div>
+        </section>
+      </main>
+    </div>
+    <script id="mj-host-overlay-logic">
+      (function () {
+        var modal = document.getElementById('mj-host-modal');
+        var title = document.getElementById('mj-host-title');
+        var message = document.getElementById('mj-host-message');
+        function show(t, m) { title.textContent = t; message.textContent = m; modal.classList.add('open'); }
+        function close() { modal.classList.remove('open'); }
+        document.getElementById('mj-host-close').addEventListener('click', close);
+        modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+        document.getElementById('mj-host-start').addEventListener('click', function () {
+          if (typeof user === 'undefined' || typeof chooseHEN !== 'function' || typeof jailbreak !== 'function') {
+            show('MJ PS4 HOST', 'تعذر تحميل محرك WebKitty. أعد تحميل الصفحة وحاول مجدداً.');
+            return;
+          }
+          if (user.blockJailbreak) return;
+          user.blockJailbreak = true;
+          /* Use the same normal launch path as WebKitty's own start control.
+             Keep Barebone off for this session so it does not navigate away from the MJ visual shell. */
+          user.bareboneJB = false;
+          chooseHEN();
+          jailbreak();
+        });
+        document.getElementById('mj-host-games').addEventListener('click', function () { show('الألعاب', 'قسم الألعاب قيد التجهيز.'); });
+        document.getElementById('mj-host-tools').addEventListener('click', function () { show('الأدوات', 'قسم أدوات PS4 قيد التجهيز.'); });
+        document.getElementById('mj-host-settings').addEventListener('click', function () { show('الإعدادات', 'إعدادات واجهة MJ قيد التجهيز.'); });
+        document.getElementById('mj-host-contact').addEventListener('click', function () { show('تواصل معنا', 'سجاد مهدي — 07740259340'); });
+        document.getElementById('mj-host-lang').addEventListener('click', function () { show('اللغة', 'الواجهة الحالية باللغة العربية.'); });
+      })();
+    </script>
+
 </body>
 
 </html>

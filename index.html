@@ -58,8 +58,7 @@ document.getElementById('close').addEventListener('click',close);
 modal.addEventListener('click',function(e){if(e.target===modal)close();});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
 document.getElementById('start').addEventListener('click',function(){
-show('الانتقال إلى محرك التشغيل','سيُفتح WebKitty الرسمي ليتعرّف على إصدار جهاز PS4 تلقائياً ويعرض مسار الاستغلال المتاح له. هذه الواجهة لا تنفّذ الجلبريك بنفسها.');
-setTimeout(function(){window.location.href='https://webkitty.arabpixel.net/';},900);
+window.location.href='webkitty/index.html';
 });
 document.getElementById('games').addEventListener('click',function(){show('الألعاب','قسم الألعاب قيد التجهيز.');});
 document.getElementById('tools').addEventListener('click',function(){show('الأدوات','قسم أدوات PS4 قيد التجهيز.');});

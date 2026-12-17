@@ -61,6 +61,10 @@
       .mj-host-hit { position:absolute; display:block; border:0; background:transparent; cursor:pointer; border-radius:2%; -webkit-tap-highlight-color:transparent; }
       .mj-host-hit:focus-visible { outline:3px solid #f0d69a; outline-offset:3px; }
       #mj-host-start { left:55.8%; top:26.5%; width:38%; height:15.3%; }
+      #mj-host-status { position:absolute; left:55.8%; top:26.5%; width:38%; height:15.3%; display:flex; align-items:center; justify-content:center; pointer-events:none; color:#fff; font:bold clamp(14px,2vw,25px) Arial,Tahoma,sans-serif; text-shadow:0 2px 5px #000,0 0 10px #000; opacity:0; transition:opacity .2s ease; }
+      #mj-host-status.visible { opacity:1; }
+      #mj-host-status.waiting { color:#ffe7a8; }
+      #mj-host-status.done { color:#b9ffd0; }
       #mj-host-games { left:56.3%; top:46.1%; width:11.6%; height:17.1%; }
       #mj-host-tools { left:69.3%; top:46.1%; width:11.7%; height:17.1%; }
       #mj-host-settings { left:82.2%; top:46.1%; width:11.5%; height:17.1%; }
@@ -909,6 +913,7 @@
       <main id="mj-host-screen">
         <img id="mj-host-art" src="../assets/mj-home.jpg" alt="واجهة MJ PS4 HOST">
         <button class="mj-host-hit" id="mj-host-start" aria-label="ابدأ الآن"></button>
+        <div id="mj-host-status" aria-live="polite"></div>
         <button class="mj-host-hit" id="mj-host-games" aria-label="الألعاب"></button>
         <button class="mj-host-hit" id="mj-host-tools" aria-label="الأدوات"></button>
         <button class="mj-host-hit" id="mj-host-settings" aria-label="الإعدادات"></button>
@@ -929,12 +934,32 @@
         document.getElementById('mj-host-close').addEventListener('click', close);
         modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
-        document.getElementById('mj-host-start').addEventListener('click', function () {
+        var mjStart = document.getElementById('mj-host-start');
+        var mjStatus = document.getElementById('mj-host-status');
+        function setMjStatus(state, text) {
+          mjStatus.className = state ? ('visible ' + state) : '';
+          mjStatus.textContent = text || '';
+          if (state === 'waiting') mjStart.disabled = true;
+          if (state === 'done') mjStart.disabled = true;
+        }
+
+        /* Reflect the original WebKitty success callback in the MJ shell. */
+        if (typeof window.jailbreakSuccess === 'function') {
+          var originalJailbreakSuccess = window.jailbreakSuccess;
+          window.jailbreakSuccess = function (statusMessage) {
+            originalJailbreakSuccess.apply(this, arguments);
+            setMjStatus('done', 'تم التفعيل ✓  DONE');
+          };
+        }
+
+        mjStart.addEventListener('click', function () {
           var originalStart = document.getElementById('exploitRun');
           if (!originalStart) {
             show('MJ PS4 HOST', 'تعذر العثور على زر تشغيل WebKitty الأصلي. أعد تحميل الصفحة.');
             return;
           }
+          if (typeof user !== 'undefined' && user.blockJailbreak) return;
+          setMjStatus('waiting', 'يرجى الانتظار...  PLEASE WAIT');
           /* Trigger WebKitty's own registered click handler; do not duplicate its launch logic. */
           originalStart.click();
         });

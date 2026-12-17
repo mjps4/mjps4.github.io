@@ -52,7 +52,7 @@
         }
     </script>
 
-    /* MJ visual shell: keep the original WebKitty DOM and exploit runtime loaded underneath. */
+    <!-- MJ visual shell: keep the original WebKitty DOM and exploit runtime loaded underneath. -->
     <style id="mj-host-overlay-style">
       html, body { margin:0; min-height:100%; }
       #mj-host-overlay { position:fixed; inset:0; z-index:2147483000; display:grid; place-items:center; background:#050609; overflow:hidden; }
@@ -930,17 +930,13 @@
         modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
         document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
         document.getElementById('mj-host-start').addEventListener('click', function () {
-          if (typeof user === 'undefined' || typeof chooseHEN !== 'function' || typeof jailbreak !== 'function') {
-            show('MJ PS4 HOST', 'تعذر تحميل محرك WebKitty. أعد تحميل الصفحة وحاول مجدداً.');
+          var originalStart = document.getElementById('exploitRun');
+          if (!originalStart) {
+            show('MJ PS4 HOST', 'تعذر العثور على زر تشغيل WebKitty الأصلي. أعد تحميل الصفحة.');
             return;
           }
-          if (user.blockJailbreak) return;
-          user.blockJailbreak = true;
-          /* Use the same normal launch path as WebKitty's own start control.
-             Keep Barebone off for this session so it does not navigate away from the MJ visual shell. */
-          user.bareboneJB = false;
-          chooseHEN();
-          jailbreak();
+          /* Trigger WebKitty's own registered click handler; do not duplicate its launch logic. */
+          originalStart.click();
         });
         document.getElementById('mj-host-games').addEventListener('click', function () { show('الألعاب', 'قسم الألعاب قيد التجهيز.'); });
         document.getElementById('mj-host-tools').addEventListener('click', function () { show('الأدوات', 'قسم أدوات PS4 قيد التجهيز.'); });

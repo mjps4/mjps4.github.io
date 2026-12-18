@@ -1,10 +1,12 @@
 CACHE MANIFEST
-# v4
-# Generated on 2026-12-16
+# v6
+# Generated on 2026-12-18
 
 CACHE:
+../../../../assets/mj-home.jpg
 ../../../
 ../../../index.html
+../../../../index.html
 ../../../exploit.html
 ../../../includes/assets/icons/cat-paw-btns.svg
 ../../../includes/assets/icons/cat-paw.svg

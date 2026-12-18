@@ -1,3 +1,4 @@
+<!DOCTYPE 
 <!DOCTYPE html>
 <html lang="en" manifest="./includes/caches/manifest/12xx.manifest">
 
@@ -60,7 +61,6 @@
       #mj-host-art { position:absolute; inset:0; width:100%; height:100%; object-fit:fill; user-select:none; -webkit-user-drag:none; }
       .mj-host-hit { position:absolute; display:block; border:0; background:transparent; cursor:pointer; border-radius:2%; -webkit-tap-highlight-color:transparent; }
       .mj-host-hit:focus-visible { outline:3px solid #f0d69a; outline-offset:3px; }
-      /* Rebuild the complete printed start button in HTML so the old baked-in Arabic label is fully covered. */
       #mj-host-start { left:56.1%; top:27.0%; width:37.8%; height:14.8%; box-sizing:border-box; display:flex; align-items:center; justify-content:center; gap:clamp(10px,1.5vw,22px); padding:0 3%; direction:ltr; color:#fff; font:bold clamp(14px,2vw,25px) Arial,Tahoma,sans-serif; text-shadow:0 2px 5px #35000a,0 0 9px #35000a; white-space:normal; text-align:center; background:linear-gradient(180deg,#a90d20 0%,#e51b32 13%,#bd001d 48%,#8f0018 88%,#5d0714 100%); border:3px solid #d9a0a3; border-radius:clamp(10px,1.3vw,20px); box-shadow:inset 0 2px 5px #ffffff55,inset 0 -5px 10px #35000a88,0 3px 9px #000a; }
       #mj-host-start::before { content:''; display:block; flex:0 0 auto; width:0; height:0; border-top:clamp(9px,1.1vw,16px) solid transparent; border-bottom:clamp(9px,1.1vw,16px) solid transparent; border-left:clamp(14px,1.7vw,24px) solid #fff; filter:drop-shadow(0 2px 2px #400); }
       #mj-host-start.waiting, #mj-host-start.done { color:#fff; background:linear-gradient(180deg,#a90d20 0%,#e51b32 13%,#bd001d 48%,#8f0018 88%,#5d0714 100%); }
@@ -70,7 +70,7 @@
       #mj-host-settings { left:82.2%; top:46.1%; width:11.5%; height:17.1%; }
       #mj-host-contact { left:66.4%; top:67.2%; width:17.4%; height:9.2%; }
       #mj-host-lang { left:77.6%; top:3.2%; width:10.5%; height:6.8%; }
-      #mj-host-modal { position:absolute; inset:0; display:none; align-items:center; justify-content:center; background:#000c; padding:5%; color:white; font-family:Arial,Tahoma,sans-serif; }
+      #mj-host-modal { position:absolute; inset:0; display:none; align-items:center; justify-content:center; background:#000c; padding:5%; color:white; font-family:Arial,Tahoma,sans-serif; z-index:70; }
       #mj-host-modal.open { display:flex; }
       #mj-host-dialog { width:min(520px,94%); background:linear-gradient(145deg,#242326,#090a0d); border:1px solid #c9a45d; border-radius:14px; padding:24px; box-shadow:0 18px 70px #000; text-align:center; }
       #mj-host-dialog h2 { margin:0 0 14px; font-size:clamp(19px,2.4vw,29px); color:#f0d69a; }
@@ -674,4 +674,359 @@
 
     <div class="fixed inset-0 bg-black/50 backdrop-blur-sm z-50 flex items-center justify-center p-4 hidden"
         id="theme-popup-overlay">
-        <div id="theme-popup" class="bg-gray-800 p-6 rounded-lg shadow-
+        <div id="theme-popup" class="bg-gray-800 p-6 rounded-lg shadow-xl w-full max-w-lg max-h-[90vh] overflow-y-auto">
+            <h2 class="text-2xl font-bold mb-4">Customization Settings</h2>
+            <!-- Language chooser -->
+            <div id="chooselang" class="mb-6">
+                <h3 class="text-lg font-semibold mb-2">Language</h3>
+                <div class="radio-group space-y-2 flex flex-wrap">
+                    <!-- Language options -->
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="language" value="en" class="ml-2"
+                            onchange="saveLanguage(this.value);">
+                        <p>English</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="language" value="fa" class="ml-2"
+                            onchange="saveLanguage(this.value);">
+                        <p>فارسی</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="language" value="ar" class="ml-2"
+                            onchange="saveLanguage(this.value); ">
+                        <p>العربية</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="language" value="ru" class="ml-2"
+                            onchange="saveLanguage(this.value); ">
+                        <p>Русский</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="language" value="es" class="ml-2"
+                            onchange="saveLanguage(this.value);">
+                        <p>Espa&ntilde;ol</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="language" value="tr" class="ml-2"
+                            onchange="saveLanguage(this.value);">
+                        <p>T&uuml;rk&ccedil;e</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="language" value="de" class="ml-2"
+                            onchange="saveLanguage(this.value);">
+                        <p>Deutsch</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="language" value="zh-cn" class="ml-2"
+                            onchange="saveLanguage(this.value);">
+                        <p>简体中文</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="language" value="pt-br" class="ml-2"
+                            onchange="saveLanguage(this.value);">
+                        <p>Português (Brasil)</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="language" value="az" class="ml-2"
+                            onchange="saveLanguage(this.value);">
+                        <p>Azərbaycan</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="language" value="vi-vn" class="ml-2"
+                            onchange="saveLanguage(this.value);">
+                        <p>Tiếng Việt</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="language" value="idn" class="ml-2"
+                            onchange="saveLanguage(this.value);">
+                        <p>Bahasa Indonesia</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="language" value="ja" class="ml-2"
+                            onchange="saveLanguage(this.value);">
+                        <p>日本語</p>
+                    </label>
+                </div>
+            </div>
+            <div id="chooseTheme" class="mb-4 flex">
+                <h3 class="text-lg font-semibold mb-2" id="layout">Layout</h3>
+                <div class="radio-group space-y-2 flex flex-wrap flex-row" id="layouts">
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="theme" value="index" onchange="setLayout(this.value);">
+                        <p id="defaultTheme">Default</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="theme" value="compact" onchange="setLayout(this.value);">
+                        <p id="compactTheme">Compact</p>
+                    </label>
+                </div>
+                <!-- Color  -->
+                <h3 class="text-lg font-semibold mb-2" id="themeWord">Theme</h3>
+                <div class="radio-group space-y-2 flex flex-wrap" id="colors">
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="colorTheme" value="default" onchange="setTheme(this.value);">
+                        <p id="defaultColor">Default</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="colorTheme" value="vibrant" onchange="setTheme(this.value);">
+                        <p id="vibrantColor">Vibrant</p>
+                    </label>
+                    <label class="flex items-center text-white/80">
+                        <input type="radio" name="colorTheme" value="catppuccino" onchange="setTheme(this.value);">
+                        <p id="catppuccinoColor">Catppuccino</p>
+                    </label>
+                </div>
+            </div>
+            <button onclick="themePopup()"
+                class="mt-6 w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold transition-colors"
+                id="close-theme">Close</button>
+        </div>
+    </div>
+
+    <div class="fixed inset-0 bg-black/50 z-50 flex backdrop-blur-sm items-center justify-center p-4 hidden"
+        id="choose-fanThreshold-overlay">
+        <div id="choose-fanThreshold" class="bg-gray-800 p-6 rounded-lg shadow-xl w-full max-w-md">
+            <h2 class="text-2xl font-bold mb-4">Fan Threshold</h2>
+            <div class="space-y-2 text-white/80">
+                <p>Sets the temperature threshold where the fan will kick into turbo.</p>
+            </div>
+            <div class="mt-6">
+                <h3 class="text-l font-bold mb-4">Select a temperature</h3>
+                <div class="flex justify-around gap-2 text-sm text-white/70 w-full">
+                    <button class="mt-6 hover:bg-blue-700 p-3 rounded font-semibold transition-colors" id="60"
+                        onclick="loadFanThreshold(this.id);">60°C</button>
+                    <button class="mt-6 hover:bg-blue-700 p-3 rounded font-semibold transition-colors" id="70"
+                        onclick="loadFanThreshold(this.id);">70°C</button>
+                    <button class="mt-6 hover:bg-blue-700 p-3 rounded font-semibold transition-colors" id="80"
+                        onclick="loadFanThreshold(this.id);">80°C</button>
+                    <button class="mt-6 hover:bg-blue-700 p-3 rounded font-semibold transition-colors" id="85"
+                        onclick="loadFanThreshold(this.id);">85°C</button>
+                </div>
+            </div>
+
+            <div id="defaultTempDiv" class="flex justify-center gap-2 flex-col">
+                <small class="text-center">&#8593;</small>
+                <small class="text-center" id="defaultTemp">Default</small>
+            </div>
+            <button onclick="chooseFanThreshold()"
+                class="mt-4 w-full bg-blue-600 hover:bg-blue-700 p-3 rounded font-semibold transition-colors"
+                id="close-fanChoose">
+                Close</button>
+        </div>
+    </div>
+
+    <script>
+        // Global Error Tracker
+        function reportGlobalError(title, details) {
+            var errorConsole = document.getElementById('console');
+            if (!errorConsole) return;
+
+            if (errorConsole.textContent.trim() === '--') {
+                errorConsole.textContent = '';
+            }
+
+            var entry = document.createElement('span');
+            entry.style.color = '#f87171';
+            entry.style.whiteSpace = 'pre-wrap';
+            entry.textContent = title + '\n' + details + '\n\n';
+            errorConsole.appendChild(entry);
+
+            var consolePanel = document.getElementById('DebugConsole');
+            if (consolePanel) consolePanel.scrollTop = consolePanel.scrollHeight;
+        }
+
+        window.onerror = function (msg, url, lineno, colno, error) {
+            var stack = error && error.stack ? error.stack : 'No stack trace';
+            var details = 'URL: ' + url + '\nLine: ' + lineno + ', Col: ' + colno + '\n\n' + stack;
+            console.error('[onerror]', msg, url, lineno, colno, stack);
+            reportGlobalError('Error: ' + msg, details);
+            return true;
+        };
+
+        // Catch unhandled promise rejections
+        window.addEventListener('unhandledrejection', function (event) {
+            var reason = event.reason;
+            var msg = reason instanceof Error
+                ? reason.message + '\n\nStack:\n' + reason.stack
+                : String(reason);
+            console.error('[unhandledrejection]', reason);
+            reportGlobalError('Unhandled Promise Rejection:', msg);
+        });
+
+        var ua = navigator.userAgent;
+        var isPS4 = ua.indexOf("PlayStation 4") !== -1;
+        var is67x = ((ua.indexOf(" 6.70") !== -1) || (ua.indexOf(" 6.71") !== -1) || (ua.indexOf(" 6.72") !== -1));
+        window.entrypoint672_result = 0;
+        window.exploitsetup672_result = 0;
+
+        var jailbreakNow = sessionStorage.getItem("jailbreakNow") != null;
+        // Load 6.7x entrypoint if needed conditionally
+        // This MUST run before DOMContentLoaded for the exploit timing to work.
+        if (isPS4 && is67x && jailbreakNow) {
+            try {
+                var xhr = new XMLHttpRequest();
+                xhr.open('GET', './src/badhoist/672entrypoint.js', false);
+                xhr.send('');
+                if (xhr.status === 200) {
+                    eval.call(top.window, xhr.responseText);
+                }
+            } catch (e) {
+                // Non-breaking. the entrypoint check in badHoistJailbreak() will handle failure
+                console.error("Early entrypoint hook failed: " + e.message);
+            }
+        }
+    </script>
+    <script src="./includes/js/storage.js"></script>
+    <script src="./includes/js/testMode.js"></script>
+    <script src="./includes/js/firmware.js"></script>
+    <script src="./includes/js/utilities.js"></script>
+    <script src="./includes/js/HENs.js"></script>
+    <script src="./includes/js/checkFw.js"></script>
+    <!-- Choose jailbreak.js or jailbreak-legacy.js for older browsers, generated with Babel -->
+    <script id="main-logic-loader">
+        (function () {
+            var isModern = 'noModule' in document.createElement('script');
+            var scriptPath = isModern ? './includes/js/jailbreak.js' : './includes/js/jailbreak-legacy.js';
+            document.write('<script src="' + scriptPath + '"><\/script>');
+        })();
+    </script>
+    <script src="./includes/js/initial.js"></script>
+    <script src="./includes/js/cache.js"></script>
+    <script src="./includes/js/deliverPayload.js"></script>
+    <script src="./includes/js/payloadsList.js"></script>
+    <script src="./includes/js/design.js"></script>
+    <script src="./includes/js/language.js"></script>
+    <script src="./includes/js/autoJbRetry.js"></script>
+    <script src="./includes/js/events.js"></script>
+    <script src="./includes/js/payloadsHandler.js"></script>
+    <script>
+        document.addEventListener('DOMContentLoaded', function () {
+            if (window.abortLoading) return;
+            if (typeof loadSettings === 'function') {
+                loadSettings();
+            }
+        });
+    </script>
+
+    <!-- MJ stays visible while the original WebKitty page, scripts and DOM remain loaded underneath. -->
+    <div id="mj-host-overlay" aria-label="MJ PS4 HOST">
+      <main id="mj-host-screen">
+        <img id="mj-host-art" src="/assets/mj-home.jpg" alt="واجهة MJ PS4 HOST">
+        <button class="mj-host-hit" id="mj-host-start" aria-label="ابدأ الآن" aria-live="polite">ابدأ الآن</button>
+        <button class="mj-host-hit" id="mj-host-games" aria-label="الألعاب"></button>
+        <button class="mj-host-hit" id="mj-host-tools" aria-label="الأدوات"></button>
+        <button class="mj-host-hit" id="mj-host-settings" aria-label="الإعدادات"></button>
+        <button class="mj-host-hit" id="mj-host-contact" aria-label="تواصل معنا"></button>
+        <button class="mj-host-hit" id="mj-host-lang" aria-label="اللغة"></button>
+        <div id="mj-host-credit">MJ PS4 HOST — Designed &amp; Customized by Moqtada Ali</div>
+        <div id="mj-wait-overlay" aria-live="assertive">
+          <div id="mj-wait-title">PLEASE WAIT</div>
+          <small id="mj-wait-sub">جارٍ تهيئة المضيف...</small>
+        </div>
+        <section id="mj-host-modal" role="dialog" aria-modal="true" aria-labelledby="mj-host-title">
+          <div id="mj-host-dialog"><h2 id="mj-host-title">MJ PS4 HOST</h2><p id="mj-host-message"></p><button id="mj-host-close" type="button">إغلاق</button></div>
+        </section>
+      </main>
+    </div>
+    <style>
+      #mj-wait-overlay{position:absolute;inset:0;z-index:60;display:none;flex-direction:column;align-items:center;justify-content:center;background:rgba(5,6,9,.90);color:#f0d69a;font:bold clamp(20px,3vw,36px) Arial,Tahoma,sans-serif;text-align:center;padding:20px;}
+      #mj-wait-overlay.show{display:flex;}
+      #mj-wait-overlay small{font-size:clamp(12px,1.4vw,18px);color:#d8d8d8;font-weight:normal;margin-top:12px;line-height:1.7;}
+      #mj-wait-overlay.done #mj-wait-title{color:#8ef58e;}
+      #mj-host-credit{position:absolute;left:0;right:0;bottom:6px;z-index:20;text-align:center;color:#b9a36d;font:11px Arial,Tahoma,sans-serif;text-shadow:0 1px 4px #000;pointer-events:none;opacity:.85;}
+    </style>
+    <script id="mj-host-overlay-logic">
+      (function () {
+        var modal = document.getElementById('mj-host-modal');
+        var title = document.getElementById('mj-host-title');
+        var message = document.getElementById('mj-host-message');
+        var waitOverlay = document.getElementById('mj-wait-overlay');
+        var waitTitle = document.getElementById('mj-wait-title');
+        var waitSub = document.getElementById('mj-wait-sub');
+        var mjStart = document.getElementById('mj-host-start');
+
+        function show(t, m) { title.textContent = t; message.textContent = m; modal.classList.add('open'); }
+        function close() { modal.classList.remove('open'); }
+        document.getElementById('mj-host-close').addEventListener('click', close);
+        modal.addEventListener('click', function (e) { if (e.target === modal) close(); });
+        document.addEventListener('keydown', function (e) { if (e.key === 'Escape') close(); });
+
+        function setMjStatus(state, text) {
+          mjStart.className = 'mj-host-hit' + (state ? (' ' + state) : '');
+          mjStart.textContent = text || 'ابدأ الآن';
+          mjStart.setAttribute('aria-label', text || 'ابدأ الآن');
+          if (state === 'waiting' || state === 'done') mjStart.disabled = true;
+        }
+
+        function showWait(msg) {
+          waitOverlay.classList.remove('done');
+          waitTitle.textContent = 'PLEASE WAIT';
+          waitSub.textContent = msg || 'جارٍ تهيئة المضيف...';
+          waitOverlay.classList.add('show');
+        }
+        function hideWait() {
+          if (!waitOverlay.classList.contains('done')) waitOverlay.classList.remove('show');
+        }
+        function showDone(msg) {
+          waitOverlay.classList.add('show');
+          waitOverlay.classList.add('done');
+          waitTitle.textContent = 'DONE ✓';
+          waitSub.innerHTML = (msg || 'تم التفعيل بنجاح.') + '<br>اضغط على الشاشة للمتابعة';
+          setMjStatus('done', 'DONE ✓');
+        }
+        waitOverlay.addEventListener('click', function () { waitOverlay.classList.remove('show'); });
+
+        // عند فتح الموقع بدون إنترنت: PLEASE WAIT أثناء التهيئة ثم يختفي عند جاهزية WebKitty
+        if (!navigator.onLine) {
+          showWait('جارٍ تهيئة المضيف دون إنترنت...');
+          window.addEventListener('load', function () {
+            setTimeout(hideWait, 1200);
+          });
+          setTimeout(hideWait, 5000);
+        }
+
+        // ربط دالة النجاح الأصلية في WebKitty بشكل موثوق (حتى لو عُرّفت لاحقاً)
+        var wrappedSuccess = false;
+        function wrapJailbreakSuccess() {
+          if (wrappedSuccess) return;
+          if (typeof window.jailbreakSuccess === 'function') {
+            var orig = window.jailbreakSuccess;
+            window.jailbreakSuccess = function () {
+              var res = orig.apply(this, arguments);
+              showDone('تم التفعيل بنجاح من نواة WebKitty.');
+              return res;
+            };
+            wrappedSuccess = true;
+          }
+        }
+        wrapJailbreakSuccess();
+        var wrapTimer = setInterval(function () {
+          wrapJailbreakSuccess();
+          if (wrappedSuccess) clearInterval(wrapTimer);
+        }, 250);
+        setTimeout(function () { clearInterval(wrapTimer); }, 30000);
+
+        // زر ابدأ الآن: يستدعي زر WebKitty الأصلي فقط دون تغيير آلية الاستغلال
+        mjStart.addEventListener('click', function () {
+          var originalStart = document.getElementById('exploitRun');
+          if (!originalStart) {
+            show('MJ PS4 HOST', 'تعذر العثور على زر تشغيل WebKitty الأصلي. أعد تحميل الصفحة.');
+            return;
+          }
+          if (typeof user !== 'undefined' && user.blockJailbreak) return;
+          setMjStatus('waiting', 'PLEASE WAIT');
+          showWait('جارٍ تشغيل آلية WebKitty الأصلية...');
+          originalStart.click();
+        });
+
+        document.getElementById('mj-host-games').addEventListener('click', function () { show('الألعاب', 'قسم الألعاب قيد التجهيز.'); });
+        document.getElementById('mj-host-tools').addEventListener('click', function () { show('الأدوات', 'قسم أدوات PS4 قيد التجهيز.'); });
+        document.getElementById('mj-host-settings').addEventListener('click', function () { show('الإعدادات', 'إعدادات واجهة MJ قيد التجهيز.'); });
+        document.getElementById('mj-host-contact').addEventListener('click', function () { show('تواصل معنا', 'سجاد مهدي — 07740259340'); });
+        document.getElementById('mj-host-lang').addEventListener('click', function () { show('اللغة', 'الواجهة الحالية باللغة العربية.'); });
+      })();
+    </script>
+
+</body>
+
+</html>

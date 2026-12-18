@@ -13,18 +13,20 @@ body{display:grid;place-items:center}
 #art{position:absolute;inset:0;width:100%;height:100%;object-fit:fill;user-select:none;-webkit-user-drag:none}
 .hit{position:absolute;display:block;border:0;background:transparent;cursor:pointer;border-radius:2%;-webkit-tap-highlight-color:transparent}
 .hit:focus-visible{outline:3px solid #f0d69a;outline-offset:3px}
-#start{left:55.8%;top:26.5%;width:38%;height:15.3%}
+#start{left:55.4%;top:25.8%;width:39%;height:16.5%}
+#start::after{content:"ابدأ الآن";position:absolute;inset:10%;display:flex;align-items:center;justify-content:center;color:#f0d69a;font:bold clamp(14px,2vw,24px) Arial,Tahoma,sans-serif;text-shadow:0 2px 6px #000;background:rgba(8,9,11,.35);border:1.5px solid rgba(240,214,154,.65);border-radius:10px;pointer-events:none}
 #games{left:56.3%;top:46.1%;width:11.6%;height:17.1%}
 #tools{left:69.3%;top:46.1%;width:11.7%;height:17.1%}
 #settings{left:82.2%;top:46.1%;width:11.5%;height:17.1%}
 #contact{left:66.4%;top:67.2%;width:17.4%;height:9.2%}
 #lang{left:77.6%;top:3.2%;width:10.5%;height:6.8%}
-#modal{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#000c;padding:5%;font-family:Arial,Tahoma,sans-serif;color:white}
+#credit{position:absolute;left:0;right:0;bottom:6px;text-align:center;color:#b9a36d;font:11px Arial,Tahoma,sans-serif;text-shadow:0 1px 4px #000;pointer-events:none;opacity:.85}
+#modal{position:absolute;inset:0;display:none;align-items:center;justify-content:center;background:#000c;padding:5%;font-family:Arial,Tahoma,sans-serif;color:white;z-index:20}
 #modal.open{display:flex}
-.dialog{width:min(520px,94%);background:linear-gradient(145deg,#242326,#090a0d);border:1px solid #c9a45d;border-radius:14px;padding:24px;box-shadow:0 18px 70px #000;text-align:center}
+.dialog{width:min(560px,94%);background:linear-gradient(145deg,#242326,#090a0d);border:1px solid #c9a45d;border-radius:14px;padding:24px;box-shadow:0 18px 70px #000;text-align:center}
 .dialog h2{margin:0 0 14px;font-size:clamp(19px,2.4vw,29px);color:#f0d69a}
-.dialog p{font-size:clamp(13px,1.5vw,17px);line-height:1.8;color:#eee}
-.actions{display:flex;gap:10px;justify-content:center;margin-top:16px}
+.dialog p{font-size:clamp(13px,1.5vw,17px);line-height:1.8;color:#eee;white-space:pre-line;text-align:right}
+.actions{display:flex;gap:10px;justify-content:center;margin-top:16px;flex-wrap:wrap}
 .actions button{border:1px solid #d6b66f;border-radius:8px;background:linear-gradient(110deg,#8e6c35,#d2b16d,#9c783e);color:#17120a;font-weight:bold;padding:12px 22px;font-size:15px;cursor:pointer}
 .actions .secondary{background:#191a1e;color:#eee;border-color:#777}
 @media(max-aspect-ratio:16/9){#screen{width:100vw;height:56.25vw}}
@@ -39,11 +41,15 @@ body{display:grid;place-items:center}
 <button class="hit" id="settings" aria-label="الإعدادات"></button>
 <button class="hit" id="contact" aria-label="تواصل معنا"></button>
 <button class="hit" id="lang" aria-label="اللغة"></button>
+<div id="credit">MJ PS4 HOST — Designed &amp; Customized by Moqtada Ali</div>
 <section id="modal" role="dialog" aria-modal="true" aria-labelledby="title">
 <div class="dialog">
 <h2 id="title">MJ PS4 HOST</h2>
 <p id="message"></p>
-<div class="actions"><button id="close" class="secondary">إغلاق</button></div>
+<div class="actions">
+<button id="proceed" style="display:none;">متابعة</button>
+<button id="close" class="secondary">إغلاق</button>
+</div>
 </div>
 </section>
 </main>
@@ -52,13 +58,35 @@ body{display:grid;place-items:center}
 var modal=document.getElementById('modal');
 var title=document.getElementById('title');
 var message=document.getElementById('message');
-function show(t,m){title.textContent=t;message.textContent=m;modal.classList.add('open');}
+var proceed=document.getElementById('proceed');
+function show(t,m,onProceed){
+title.textContent=t;
+message.textContent=m;
+if(onProceed){
+proceed.style.display='inline-block';
+proceed.onclick=onProceed;
+}else{
+proceed.style.display='none';
+proceed.onclick=null;
+}
+modal.classList.add('open');
+}
 function close(){modal.classList.remove('open');}
 document.getElementById('close').addEventListener('click',close);
 modal.addEventListener('click',function(e){if(e.target===modal)close();});
 document.addEventListener('keydown',function(e){if(e.key==='Escape')close();});
 document.getElementById('start').addEventListener('click',function(){
+if(!navigator.onLine){
 window.location.href='webkitty/index.html';
+return;
+}
+show(
+'تجهيز التخزين المؤقت — MJ PS4 HOST',
+'1) اضغط «متابعة» وانتظر حتى تظهر رسالة DONE ✓ في شاشة التخزين المؤقت.\n2) أطفئ الإنترنت عن جهاز PS4.\n3) أغلق متصفح PS4 بالكامل ثم أعد فتحه.\n4) ادخل إلى نفس الرابط دون إنترنت، وستظهر PLEASE WAIT ثم يعمل المضيف.',
+function(){
+window.location.href='webkitty/index.html';
+}
+);
 });
 document.getElementById('games').addEventListener('click',function(){show('الألعاب','قسم الألعاب قيد التجهيز.');});
 document.getElementById('tools').addEventListener('click',function(){show('الأدوات','قسم أدوات PS4 قيد التجهيز.');});

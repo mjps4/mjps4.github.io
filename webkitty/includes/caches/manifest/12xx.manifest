@@ -1,13 +1,16 @@
 CACHE MANIFEST
-# v6
+# v7
 # Generated on 2026-12-18
+# Fixed paths & missing offline entries
 
 CACHE:
-../../../../assets/mj-home.jpg
-../../../
-../../../index.html
 ../../../../index.html
+../../../../assets/mj-home.jpg
+../../../index.html
+../../../cache.html
 ../../../exploit.html
+../../../includes/js/iframe_cache.js
+../cache12xx.html
 ../../../includes/assets/icons/cat-paw-btns.svg
 ../../../includes/assets/icons/cat-paw.svg
 ../../../includes/assets/icons/favicon.ico
@@ -116,4 +119,5 @@ CACHE:
 ../../../src/kpatches/1250.bin
 
 NETWORK:
+*:
 *

@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="en">
+<html lang="en" manifest="./includes/caches/manifest/12xx.manifest">
 
 <head>
     <meta charset="UTF-8">
@@ -60,9 +60,11 @@
       #mj-host-art { position:absolute; inset:0; width:100%; height:100%; object-fit:fill; user-select:none; -webkit-user-drag:none; }
       .mj-host-hit { position:absolute; display:block; border:0; background:transparent; cursor:pointer; border-radius:2%; -webkit-tap-highlight-color:transparent; }
       .mj-host-hit:focus-visible { outline:3px solid #f0d69a; outline-offset:3px; }
-      #mj-host-start { left:55.8%; top:26.5%; width:38%; height:15.3%; display:flex; align-items:center; justify-content:center; padding:0 8px; color:#fff; font:bold clamp(14px,2vw,25px) Arial,Tahoma,sans-serif; text-shadow:0 2px 5px #000,0 0 10px #000; white-space:normal; text-align:center; background:linear-gradient(180deg,#ff3445 0%,#d90020 55%,#a90018 100%); border:2px solid #f3b7b7; border-radius:12px; box-shadow:inset 0 2px 5px #ffffff55,0 3px 9px #000a; }
-      #mj-host-start.waiting { color:#fff4d6; background:linear-gradient(180deg,#a94a20 0%,#713014 100%); }
-      #mj-host-start.done { color:#eaffef; background:linear-gradient(180deg,#198b4a 0%,#075b2c 100%); }
+      /* Rebuild the complete printed start button in HTML so the old baked-in Arabic label is fully covered. */
+      #mj-host-start { left:56.1%; top:27.0%; width:37.8%; height:14.8%; box-sizing:border-box; display:flex; align-items:center; justify-content:center; gap:clamp(10px,1.5vw,22px); padding:0 3%; direction:ltr; color:#fff; font:bold clamp(14px,2vw,25px) Arial,Tahoma,sans-serif; text-shadow:0 2px 5px #35000a,0 0 9px #35000a; white-space:normal; text-align:center; background:linear-gradient(180deg,#a90d20 0%,#e51b32 13%,#bd001d 48%,#8f0018 88%,#5d0714 100%); border:3px solid #d9a0a3; border-radius:clamp(10px,1.3vw,20px); box-shadow:inset 0 2px 5px #ffffff55,inset 0 -5px 10px #35000a88,0 3px 9px #000a; }
+      #mj-host-start::before { content:''; display:block; flex:0 0 auto; width:0; height:0; border-top:clamp(9px,1.1vw,16px) solid transparent; border-bottom:clamp(9px,1.1vw,16px) solid transparent; border-left:clamp(14px,1.7vw,24px) solid #fff; filter:drop-shadow(0 2px 2px #400); }
+      #mj-host-start.waiting, #mj-host-start.done { color:#fff; background:linear-gradient(180deg,#a90d20 0%,#e51b32 13%,#bd001d 48%,#8f0018 88%,#5d0714 100%); }
+      #mj-host-start:disabled { opacity:1; }
       #mj-host-games { left:56.3%; top:46.1%; width:11.6%; height:17.1%; }
       #mj-host-tools { left:69.3%; top:46.1%; width:11.7%; height:17.1%; }
       #mj-host-settings { left:82.2%; top:46.1%; width:11.5%; height:17.1%; }

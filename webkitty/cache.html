@@ -19,9 +19,13 @@
                 <div class="progress-bar-fill" id="progressFill"></div>
             </div>
             <div class="cache-subtitle" id="cacheStatus">Preparing...</div>
+            <div id="cacheActions" style="margin-top:16px;"></div>
         </section>
         <div class="absolute bottom-10 text-center w-full">Firmware-Based Caching System</div>
-        <div id="fwElement" style="bottom: 1rem;" class="absolute text-center w-full"></div>
+        <div id="fwElement" style="bottom: 3.2rem;" class="absolute text-center w-full"></div>
+        <div style="position:fixed;bottom:6px;left:0;right:0;text-align:center;font-size:11px;color:#888;pointer-events:none;">
+            MJ PS4 HOST — Designed &amp; Customized by Moqtada Ali
+        </div>
     </main>
 
     <iframe id="cacheFrame" src="about:blank"></iframe>
@@ -36,62 +40,96 @@
         var statusEl = document.getElementById('cacheStatus');
         var fillEl = document.getElementById('progressFill');
         var frame = document.getElementById('cacheFrame');
+        var actionsEl = document.getElementById('cacheActions');
 
-        // display firmware
-        document.getElementById('fwElement').textContent = 'Firmware ' + fwVersion
-        // Listen for postMessages from the iframe (iframe_cache.js)
+        document.getElementById('fwElement').textContent = 'Firmware ' + fwVersion;
+
+        function clearActions() {
+            actionsEl.innerHTML = '';
+        }
+
+        function makeButton(label, bg, onClick) {
+            var btn = document.createElement('button');
+            btn.textContent = label;
+            btn.type = 'button';
+            btn.style.cssText = 'padding:10px 22px;border-radius:8px;border:0;cursor:pointer;'
+                + 'font-weight:bold;font-size:15px;margin:4px;color:#17120a;background:' + bg + ';';
+            btn.onclick = onClick;
+            return btn;
+        }
+
         window.addEventListener('message', function (event) {
             var data = event.data;
             if (!data || !data.type) return;
 
             if (data.type === 'CACHE_CHECKING') {
-                statusEl.textContent = 'Checking for updates...';
+                clearActions();
+                statusEl.innerHTML = 'Checking for updates...<br><small>جارٍ فحص التخزين المؤقت...</small>';
 
             } else if (data.type === 'CACHE_DOWNLOADING') {
-                statusEl.textContent = 'Caching new files...';
+                clearActions();
+                statusEl.innerHTML = 'Caching new files...<br><small>جارٍ حفظ الملفات للتخزين المؤقت، أبقِ الإنترنت متصلاً...</small>';
 
             } else if (data.type === 'CACHE_PROGRESS') {
                 if (data.percent >= 0) {
                     fillEl.style.width = data.percent + '%';
-                    statusEl.textContent = 'Caching the update... ' + data.percent + '%';
+                    statusEl.innerHTML = 'Caching... ' + data.percent + '%<br><small>لا تغلق المتصفح ولا تطفئ الإنترنت</small>';
                 } else if (data.loaded && data.total) {
-                    statusEl.textContent = 'Caching the update... (' + data.loaded + ' of ' + data.total + ')';
+                    statusEl.innerHTML = 'Caching... (' + data.loaded + ' of ' + data.total + ')';
                 } else {
                     statusEl.textContent = 'Caching the updates...';
                 }
 
             } else if (data.type === 'CACHE_COMPLETE') {
+                // تأكيد حقيقي من iframe_cache.js بعد حدث applicationCache cached
                 fillEl.style.width = '100%';
-                statusEl.textContent = 'Cache complete! Redirecting...';
-                setTimeout(function () {
+                clearActions();
+                statusEl.innerHTML = 'DONE ✓<br>'
+                    + '<span style="color:#8ef58e;font-size:14px;">تم تجهيز التخزين المؤقت بنجاح.</span><br>'
+                    + '<small>أطفئ الإنترنت الآن، ثم أغلق متصفح PS4 بالكامل وأعد فتحه.</small><br>'
+                    + '<small>Turn off internet, close PS4 browser completely, then reopen it.</small>';
+                actionsEl.appendChild(makeButton('متابعة / Continue', 'linear-gradient(110deg,#8e6c35,#d2b16d)', function () {
                     window.location.replace(mainPage);
-                }, 1000);
+                }));
 
             } else if (data.type === 'CACHE_UPDATED') {
+                // تأكيد حقيقي بعد حدث applicationCache updateready
                 fillEl.style.width = '100%';
-                statusEl.textContent = 'Updated to latest version! Redirecting...';
-                setTimeout(function () {
+                clearActions();
+                statusEl.innerHTML = 'DONE ✓<br>'
+                    + '<span style="color:#8ef58e;font-size:14px;">تم تحديث التخزين المؤقت بنجاح.</span><br>'
+                    + '<small>أطفئ الإنترنت الآن، ثم أغلق متصفح PS4 بالكامل وأعد فتحه.</small><br>'
+                    + '<small>Updated successfully. Turn off internet and reopen PS4 browser.</small>';
+                actionsEl.appendChild(makeButton('متابعة / Continue', 'linear-gradient(110deg,#8e6c35,#d2b16d)', function () {
                     window.location.replace(mainPage);
-                }, 1000);
+                }));
 
             } else if (data.type === 'CACHE_UP_TO_DATE') {
+                // تأكيد حقيقي بعد حدث applicationCache noupdate
                 fillEl.style.width = '100%';
-                statusEl.textContent = 'Already up to date! Redirecting...';
-                setTimeout(function () {
+                clearActions();
+                statusEl.innerHTML = 'DONE ✓<br>'
+                    + '<span style="color:#8ef58e;font-size:14px;">التخزين المؤقت جاهز ومحدّث مسبقاً.</span><br>'
+                    + '<small>أطفئ الإنترنت الآن، ثم أغلق متصفح PS4 بالكامل وأعد فتحه.</small><br>'
+                    + '<small>Cache already up to date. Turn off internet and reopen PS4 browser.</small>';
+                actionsEl.appendChild(makeButton('متابعة / Continue', 'linear-gradient(110deg,#8e6c35,#d2b16d)', function () {
                     window.location.replace(mainPage);
-                }, 800);
+                }));
 
             } else if (data.type === 'CACHE_ERROR') {
                 var reason = data.reason || 'Unknown error';
-                statusEl.textContent = 'Cache error: ' + reason;
-                setTimeout(function () {
-                    // window.location.replace(mainPage);
-                }, 3000);
+                clearActions();
+                statusEl.innerHTML = '❌ فشل التخزين المؤقت: ' + reason + '<br>'
+                    + '<small>تأكد من اتصال الإنترنت، ثم أعد المحاولة. إذا استمرت المشكلة أعد فتح المتصفح.</small><br>'
+                    + '<small>Cache error: ' + reason + '</small>';
+                actionsEl.appendChild(makeButton('إعادة المحاولة / Retry', '#e05a5a', function () {
+                    window.location.reload();
+                }));
             }
         }, false);
 
-        // Load the firmware-based cache page into the hidden iframe
-        statusEl.textContent = 'Starting cache for firmware ' + (fwVersion || 'unknown') + '...';
+        statusEl.innerHTML = 'Starting cache for firmware ' + (fwVersion || 'unknown') + '...<br>'
+            + '<small>جارٍ بدء التخزين المؤقت، أبقِ الإنترنت متصلاً...</small>';
         frame.src = targetPage;
     </script>
 </body>
